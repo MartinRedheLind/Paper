@@ -9,6 +9,7 @@ import java.util.stream.Collectors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BoneMealItem;
@@ -543,6 +544,17 @@ public class CraftBlock implements Block {
         }
 
         return result instanceof InteractionResult.Success && (event == null || !event.isCancelled());
+    }
+
+    @Override
+    public ItemStack getPickItemStack(boolean includeData) {
+        BlockState state = this.getBlockState();
+        net.minecraft.world.item.ItemStack itemStack = state.getCloneItemStack(this.level, this.position, includeData);
+
+        if (includeData) {
+            ServerGamePacketListenerImpl.addBlockDataToItem(state, this.level.getMinecraftWorld(), this.position, itemStack);
+        }
+        return itemStack.asBukkitCopy();
     }
 
     @Override

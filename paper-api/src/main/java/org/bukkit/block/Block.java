@@ -652,6 +652,26 @@ public interface Block extends Metadatable, Translatable, net.kyori.adventure.tr
     boolean applyBoneMeal(@NotNull BlockFace face);
 
     /**
+     * Gets the {@link ItemStack} that a player would select / create (in creative mode)
+     * when using the pick block action on this block. This item won't include data.
+     *
+     * @see #getPickItemStack(boolean)
+     * @return picked item
+     */
+    default ItemStack getPickItemStack() {
+        return getPickItemStack(false);
+    }
+
+    /**
+     * Gets the {@link ItemStack} that a player would select / create (in creative mode)
+     * when using the pick block action on this block.
+     *
+     * @param includeData whether data should be included
+     * @return picked item
+     */
+    ItemStack getPickItemStack(boolean includeData);
+
+    /**
      * Returns a list of items which could drop by destroying this block.
      * <p>
      * The items are not guaranteed to be consistent across multiple calls to this
